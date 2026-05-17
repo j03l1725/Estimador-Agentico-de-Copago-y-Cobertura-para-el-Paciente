@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Árbol de decisión del agente">
+  <defs>
+    <marker id="arr3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0L10 5L0 10Z" fill="#1488fc"/>
+    </marker>
+    <marker id="arrRed" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0L10 5L0 10Z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0L10 5L0 10Z" fill="#10b981"/>
+    </marker>
+    <linearGradient id="boxA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a1e"/>
+      <stop offset="100%" stop-color="#11141a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="720" fill="#0f0f0f"/>
+
+  <text x="600" y="50" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="28" font-weight="600" fill="#ffffff">Lógica del agente</text>
+  <text x="600" y="78" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#8a8a8f">De síntoma libre a copago concreto, con detección de emergencia</text>
+
+  <!-- Top: Input -->
+  <g>
+    <rect x="460" y="120" width="280" height="70" rx="12" fill="url(#boxA)" stroke="#26262b" stroke-width="1.5"/>
+    <text x="600" y="148" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1488fc" letter-spacing="2">ENTRADA</text>
+    <text x="600" y="174" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" font-weight="600" fill="#ffffff">Síntoma del paciente</text>
+  </g>
+
+  <line x1="600" y1="194" x2="600" y2="222" stroke="#1488fc" stroke-width="2" marker-end="url(#arr3)"/>
+
+  <!-- Classify -->
+  <g>
+    <rect x="420" y="226" width="360" height="80" rx="12" fill="url(#boxA)" stroke="#1488fc" stroke-width="1.5"/>
+    <text x="600" y="252" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1488fc" letter-spacing="2">PASO 1 · LLAMA 3.3 70B</text>
+    <text x="600" y="278" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="17" font-weight="600" fill="#ffffff">Clasifica especialidad médica</text>
+    <text x="600" y="296" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#a0a0a5">usa el diccionario de 70+ síntomas como referencia</text>
+  </g>
+
+  <line x1="600" y1="310" x2="600" y2="338" stroke="#1488fc" stroke-width="2" marker-end="url(#arr3)"/>
+
+  <!-- Decision 1: Emergency? -->
+  <g>
+    <polygon points="600,342 760,400 600,458 440,400" fill="url(#boxA)" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="600" y="394" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#ef4444" letter-spacing="2">DECISIÓN</text>
+    <text x="600" y="416" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="17" font-weight="600" fill="#ffffff">¿Es emergencia?</text>
+  </g>
+
+  <!-- Yes emergency → left branch -->
+  <line x1="440" y1="400" x2="270" y2="400" stroke="#ef4444" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="370" y="392" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#ef4444">Sí</text>
+
+  <g>
+    <rect x="40" y="364" width="220" height="76" rx="12" fill="#11141a" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="150" y="388" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#ef4444" letter-spacing="2">ALERTA INMEDIATA</text>
+    <text x="150" y="410" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="15" font-weight="600" fill="#ffffff">Avisa antes de calcular</text>
+    <text x="150" y="426" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#a0a0a5">aplica copago_emergencia</text>
+  </g>
+
+  <!-- No → continue down -->
+  <line x1="600" y1="462" x2="600" y2="494" stroke="#1488fc" stroke-width="2" marker-end="url(#arr3)"/>
+  <text x="616" y="482" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1488fc">No</text>
+
+  <!-- Decision 2: Cobertura -->
+  <g>
+    <polygon points="600,498 760,556 600,614 440,556" fill="url(#boxA)" stroke="#1488fc" stroke-width="1.5"/>
+    <text x="600" y="548" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1488fc" letter-spacing="2">DECISIÓN</text>
+    <text x="600" y="570" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="17" font-weight="600" fill="#ffffff">¿Plan cubre esta</text>
+    <text x="600" y="588" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="17" font-weight="600" fill="#ffffff">especialidad?</text>
+  </g>
+
+  <!-- Sí covered → right branch -->
+  <line x1="760" y1="556" x2="940" y2="556" stroke="#10b981" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="850" y="548" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#10b981">Sí</text>
+
+  <g>
+    <rect x="950" y="500" width="220" height="120" rx="12" fill="#11141a" stroke="#10b981" stroke-width="1.5"/>
+    <text x="1060" y="524" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#10b981" letter-spacing="2">CALCULA Y EMITE</text>
+    <text x="1060" y="546" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="14" font-weight="600" fill="#ffffff">Elige hospital + copago</text>
+    <text x="1060" y="566" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#a0a0a5">menor costo_consulta_base</text>
+    <text x="1060" y="583" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#a0a0a5">en red, con la especialidad</text>
+    <text x="1060" y="604" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#10b981">emite [COPAGO_RESULT]</text>
+  </g>
+
+  <!-- No covered → left branch -->
+  <line x1="440" y1="556" x2="260" y2="556" stroke="#ef4444" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="350" y="548" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#ef4444">No</text>
+
+  <g>
+    <rect x="40" y="510" width="220" height="100" rx="12" fill="url(#boxA)" stroke="#26262b" stroke-width="1.5"/>
+    <text x="150" y="534" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#ef4444" letter-spacing="2">RESPUESTA HONESTA</text>
+    <text x="150" y="556" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="14" font-weight="600" fill="#ffffff">Explica que no cubre</text>
+    <text x="150" y="576" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#a0a0a5">sugiere plan superior</text>
+    <text x="150" y="594" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#a0a0a5">sin emitir copago</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="680" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6a6a6f">El bloque [COPAGO_RESULT] viaja en la misma respuesta — el frontend lo extrae y lo renderiza como tarjeta visual.</text>
+</svg>

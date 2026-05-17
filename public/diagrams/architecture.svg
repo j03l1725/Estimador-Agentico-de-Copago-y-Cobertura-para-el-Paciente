@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagrama de arquitectura del Estimador de Copago">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0L10 5L0 10Z" fill="#1488fc"/>
+    </marker>
+    <linearGradient id="boxFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a1e"/>
+      <stop offset="100%" stop-color="#11141a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="620" fill="#0f0f0f"/>
+
+  <text x="600" y="50" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="28" font-weight="600" fill="#ffffff">Arquitectura del Estimador de Copago</text>
+  <text x="600" y="78" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#8a8a8f">Flujo de petición desde el navegador hasta Llama 3.3 70B y de vuelta al usuario</text>
+
+  <!-- Main chain: 5 boxes -->
+  <!-- Box 1: Browser -->
+  <g>
+    <rect x="40" y="220" width="200" height="120" rx="14" fill="url(#boxFill)" stroke="#26262b" stroke-width="1.5"/>
+    <text x="140" y="252" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1488fc" letter-spacing="2">CLIENTE</text>
+    <text x="140" y="284" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" font-weight="600" fill="#ffffff">Navegador</text>
+    <text x="140" y="306" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#a0a0a5">React 19 · useChat</text>
+    <text x="140" y="322" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6a6a6f">streaming SSE</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <line x1="246" y1="280" x2="294" y2="280" stroke="#1488fc" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Box 2: Next.js -->
+  <g>
+    <rect x="300" y="220" width="200" height="120" rx="14" fill="url(#boxFill)" stroke="#26262b" stroke-width="1.5"/>
+    <text x="400" y="252" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1488fc" letter-spacing="2">EDGE</text>
+    <text x="400" y="284" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" font-weight="600" fill="#ffffff">Next.js 16</text>
+    <text x="400" y="306" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#a0a0a5">App Router · Turbopack</text>
+    <text x="400" y="322" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6a6a6f">Vercel Fluid Compute</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <line x1="506" y1="280" x2="554" y2="280" stroke="#1488fc" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Box 3: API route -->
+  <g>
+    <rect x="560" y="220" width="200" height="120" rx="14" fill="url(#boxFill)" stroke="#26262b" stroke-width="1.5"/>
+    <text x="660" y="252" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1488fc" letter-spacing="2">API ROUTE</text>
+    <text x="660" y="284" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" font-weight="600" fill="#ffffff">/api/chat</text>
+    <text x="660" y="306" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#a0a0a5">streamText · v6</text>
+    <text x="660" y="322" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6a6a6f">inyecta system prompt</text>
+  </g>
+
+  <!-- Arrow 3 -->
+  <line x1="766" y1="280" x2="814" y2="280" stroke="#1488fc" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Box 4: Groq SDK -->
+  <g>
+    <rect x="820" y="220" width="160" height="120" rx="14" fill="url(#boxFill)" stroke="#26262b" stroke-width="1.5"/>
+    <text x="900" y="252" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1488fc" letter-spacing="2">SDK</text>
+    <text x="900" y="284" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" font-weight="600" fill="#ffffff">@ai-sdk/groq</text>
+    <text x="900" y="306" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#a0a0a5">v3</text>
+  </g>
+
+  <!-- Arrow 4 -->
+  <line x1="986" y1="280" x2="1034" y2="280" stroke="#1488fc" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Box 5: Llama -->
+  <g>
+    <rect x="1040" y="200" width="140" height="160" rx="14" fill="#11141a" stroke="#1488fc" stroke-width="2"/>
+    <text x="1110" y="232" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1488fc" letter-spacing="2">LLM</text>
+    <text x="1110" y="264" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" font-weight="600" fill="#ffffff">Llama 3.3</text>
+    <text x="1110" y="284" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" font-weight="600" fill="#ffffff">70B</text>
+    <text x="1110" y="312" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#a0a0a5">Groq Cloud</text>
+    <text x="1110" y="332" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#10b981">free tier</text>
+  </g>
+
+  <!-- Data side-channel -->
+  <g>
+    <rect x="480" y="430" width="360" height="120" rx="14" fill="url(#boxFill)" stroke="#26262b" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="660" y="462" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#10b981" letter-spacing="2">DATOS ESTÁTICOS</text>
+    <text x="660" y="494" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" font-weight="600" fill="#ffffff">JSON: planes · hospitales · síntomas</text>
+    <text x="660" y="518" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#a0a0a5">3 planes · 8 hospitales · 70+ síntomas mapeados</text>
+    <text x="660" y="536" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6a6a6f">se inyectan en el system prompt en cada petición</text>
+  </g>
+
+  <!-- Arrow data → api -->
+  <line x1="660" y1="424" x2="660" y2="346" stroke="#10b981" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+
+  <!-- Return stream -->
+  <g>
+    <path d="M 1110 360 Q 1110 400 950 410 Q 700 410 400 410 Q 200 410 140 360" fill="none" stroke="#7e5de1" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+    <text x="660" y="400" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#a0a0a5" font-style="italic">respuesta en streaming (tokens)</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="590" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6a6a6f">Estimador de Copago · hackIAthon Reto 3 · Aseguradora del Sur</text>
+</svg>
